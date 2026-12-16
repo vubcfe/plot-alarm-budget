@@ -4,6 +4,7 @@ title: "plot-alarm-budget: budget-capped near-real-time monitoring of tree-crop 
 version: 1.0.0
 date-released: 2026-12-16
 license: MIT
+doi: 10.5281/zenodo.25295624
 repository-code: "https://github.com/vubcfe/plot-alarm-budget"
 authors:
   - family-names: Bui

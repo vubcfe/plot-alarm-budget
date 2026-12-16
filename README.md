@@ -1,5 +1,9 @@
 # plot-alarm-budget
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25295624.svg)](https://doi.org/10.5281/zenodo.25295624)
+
+Archived release v1.0.0: https://doi.org/10.5281/zenodo.25295624
+
 Code, analysis plans, derived data and result files for the article
 
 > Cao Vu Bui, Thien-Nhat-Quang Le. *Calibrating plot alerts against neighbouring plots: budget-capped near-real-time
