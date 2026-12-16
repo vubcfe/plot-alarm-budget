@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+data_pt/obs/
+data_vine/obs/
+data_pt/items_2021_2024.json
+data_pt/candidates.parquet
+data_vine/candidates.parquet

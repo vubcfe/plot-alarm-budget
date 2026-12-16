@@ -1,0 +1,30 @@
+{
+ "A_iid": {
+  "K0@0.05": 0.05,
+  "K2@0.05": 0.0,
+  "K0@0.1": 0.1,
+  "K2@0.1": 0.011,
+  "cusum_trendTrue": 0.643,
+  "cusum_trendTrue_fitted": 0.938,
+  "cusum_trendFalse": 0.09,
+  "cusum_trendFalse_fitted": 0.981,
+  "mosum_trendTrue": 0.614,
+  "mosum_trendTrue_fitted": 0.938,
+  "mosum_trendFalse": 0.095,
+  "mosum_trendFalse_fitted": 0.981
+ },
+ "B_ar1_shock": {
+  "K0@0.05": 0.05,
+  "K2@0.05": 0.0,
+  "K0@0.1": 0.1,
+  "K2@0.1": 0.015,
+  "cusum_trendTrue": 0.791,
+  "cusum_trendTrue_fitted": 0.932,
+  "cusum_trendFalse": 0.294,
+  "cusum_trendFalse_fitted": 0.978,
+  "mosum_trendTrue": 0.805,
+  "mosum_trendTrue_fitted": 0.932,
+  "mosum_trendFalse": 0.353,
+  "mosum_trendFalse_fitted": 0.978
+ }
+}

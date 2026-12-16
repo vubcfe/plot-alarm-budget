@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}\definecolor{ink}{HTML}{191919}\definecolor{ink2}{HTML}{666666}
+\definecolor{lblue}{HTML}{E3EEFB}\definecolor{lorange}{HTML}{FDE6DA}
+\begin{document}
+\sffamily\footnotesize
+\begin{tikzpicture}[
+  box/.style={draw=ink2, rounded corners=2pt, fill=white, align=center, inner sep=3pt, minimum height=9mm, text width=24mm},
+  arr/.style={-{Stealth[length=2mm]}, draw=ink2, line width=0.6pt}]
+% panel (a)
+\node[anchor=west, text=ink] at (0,3.25) {\textbf{(a) Standard monitors: each plot against its own history}};
+\begin{scope}[shift={(0.2,0.6)}]
+  \draw[ink2,->] (0,0) -- (6.2,0) node[below left, text=ink2]{date};
+  \draw[ink2,->] (0,0) -- (0,2.0) node[above, text=ink2, font=\scriptsize]{NDVI of plot $i$};
+  \fill[lorange] (2.6,0.05) rectangle (6.0,1.95);
+  \node[text=ink2, font=\scriptsize] at (1.3,1.85) {history};
+  \node[text=ink2, font=\scriptsize] at (4.3,1.85) {season: drought, clouds};
+  \draw[ink, line width=0.6pt] plot[smooth] coordinates {(0.1,1.2) (0.5,1.35) (0.9,1.1) (1.3,1.3) (1.7,1.15) (2.1,1.3) (2.5,1.2)};
+  \draw[ink, line width=0.6pt] plot[smooth] coordinates {(2.7,1.0) (3.1,0.8) (3.5,0.9)};
+  \draw[ink, line width=0.6pt] plot[smooth] coordinates {(4.6,0.75) (5.0,0.7) (5.4,0.95) (5.8,1.0)};
+  \draw[orange, dashed, line width=0.8pt] (2.6,0.85) -- (6.0,0.85);
+  \node[text=orange, font=\scriptsize, anchor=west] at (3.6,0.45) {boundary at nominal 5\%};
+  \fill[orange] (3.1,0.8) circle (1.6pt);
+  \node[text=ink, font=\scriptsize, align=left, anchor=west] at (6.4,1.1) {realised false alarms\\on stable plots:\\far above 5\%};
+\end{scope}
+% panel (b)
+\node[anchor=west, text=ink] at (0,-0.4) {\textbf{(b) Proposed: each plot against the other plots of its site on the same dates}};
+\node[box] (cube) at (1.3,-1.6) {NDVI, all $n$ plots\\of the site, $y_i(t)$};
+\node[box, right=4mm of cube] (shock) {remove common\\shock $c(t)$};
+\node[box, right=4mm of shock] (cusum) {standardise by\\history; one-sided\\CUSUM, max $M_i(t)$};
+\node[box, right=4mm of cusum] (z) {cross-sectional\\robust $z$: $Z_i(t)$};
+\node[box, below=7mm of z, fill=lblue, draw=blue, text width=30mm] (rule) {budget rule K4:\\$\le b_k=\lceil Bk/K\rceil$ alarms\\by $t_k$, $B=\lfloor\alpha n\rfloor$,\\candidates $Z_i\ge h$};
+\node[box, left=4mm of rule, text width=28mm] (visit) {field visits for nothing:\\at most $B$ per site\\and season, on every run};
+\node[box, left=4mm of visit, text width=56mm, draw=blue, fill=lblue] (guar) {if the stable plots of the site are exchangeable\\(Assumption 1), each stable plot $i$ has\\$\Pr(i\text{ alarmed by }t_k\mid\mathcal{C})$\\$\le \dfrac{b_k}{n-n_c}\le\dfrac{\alpha}{1-\pi_s}$ (Proposition 1)};
+\draw[arr] (cube) -- (shock); \draw[arr] (shock) -- (cusum); \draw[arr] (cusum) -- (z); \draw[arr] (z) -- (rule);
+\draw[arr] (rule) -- (visit); \draw[arr, dashed] (visit) -- (guar);
+\end{tikzpicture}
+\end{document}

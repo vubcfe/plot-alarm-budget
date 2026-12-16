@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "plot-alarm-budget: budget-capped near-real-time monitoring of tree-crop plots (code, analysis plans, derived data and results)"
+version: 1.0.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/vubcfe/plot-alarm-budget"
+authors:
+  - family-names: Bui
+    given-names: Cao Vu
+    affiliation: "Department of Artificial Intelligence, FPT University, Da Nang, Vietnam"
+    orcid: "https://orcid.org/0009-0000-7766-943X"
+  - family-names: Le
+    given-names: Thien-Nhat-Quang
+    affiliation: "Department of Software Engineering, FPT University, Da Nang, Vietnam"
