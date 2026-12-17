@@ -54,7 +54,7 @@ tr = [C["seasons"][S]["methods"][k]["FA_w"]["est"] for S in ("S24", "S25") for k
 mac["cofTrendRange"] = f"{pct(min(tr))}--{pct(max(tr))}"
 r2s = sorted([D["coffee_S24"]["R2_site_median_q"][1], D["coffee_S25"]["R2_site_median_q"][1]]); mac["diagRtwo"] = f"{r2s[0]:.2f}--{r2s[1]:.2f}"
 mac["diagAcf"] = f"{min(D['coffee_S24']['lag1_acf_e_q'][1], D['coffee_S25']['lag1_acf_e_q'][1]):.2f}--{max(D['coffee_S24']['lag1_acf_e_q'][1], D['coffee_S25']['lag1_acf_e_q'][1]):.2f}"
-mac["diagShift"] = f"{min(D['coffee_S24']['mean_e_q'][0], D['coffee_S25']['mean_e_q'][0]):.2f} to {max(D['coffee_S24']['mean_e_q'][2], D['coffee_S25']['mean_e_q'][2]):.2f}"
+mac["diagShift"] = f"{min(D['coffee_S24']['mean_e_q'][0], D['coffee_S25']['mean_e_q'][0]):.2f} to {max(D['coffee_S24']['mean_e_q'][2], D['coffee_S25']['mean_e_q'][2]):.2f}".replace("-", "$-$")
 
 # ---------------- coffee table
 rows = [("cusum", "CuSum (nominal 0.05)"), ("mosum", "MoSum (nominal 0.05)"), ("ewma", "EWMA"), ("ccdc", "CCDC-OLS"), ("iqr", "IQR"),
@@ -171,7 +171,7 @@ for nm, I in (("cof", IC), ("pt", IP)):
 L = ["\\begin{tabular}{@{}lccc@{}}", "\\toprule", "Season & $R^2$ with site median & lag-one autocorrelation of $e_i$ & seasonal mean of $e_i$ \\\\", "\\midrule"]
 for k, lab in (("coffee_S24", "Coffee 2024"), ("coffee_S25", "Coffee 2025"), ("olive", "Olive 2022--2023")):
     if k in D:
-        q = D[k]; L.append(f"{lab} & {', '.join(f'{x:.2f}' for x in q['R2_site_median_q'])} & {', '.join(f'{x:.2f}' for x in q['lag1_acf_e_q'])} & {', '.join(f'{x:.2f}' for x in q['mean_e_q'])} \\\\")
+        q = D[k]; L.append(f"{lab} & {', '.join(f'{x:.2f}' for x in q['R2_site_median_q'])} & {', '.join(f'{x:.2f}' for x in q['lag1_acf_e_q'])} & {', '.join(f'{x:.2f}'.replace('-', '$-$') for x in q['mean_e_q'])} \\\\")
 L += ["\\bottomrule", "\\end{tabular}"]
 (G / "tab_diag.tex").write_text("\n".join(L) + "\n")
 mac["Hfour"] = ("met" if (IC["H4"]["pass"] and IP["H4"]["pass"]) else "not met") if IP else "PENDING"

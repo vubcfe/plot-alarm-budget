@@ -1,4 +1,4 @@
-*Copy for reviewers. One or more sentences about the authors' internal working process were removed; the SHA-256 in the hash file refers to the original, unredacted file, which is kept by the authors.*
+*Copy for reviewers. One or more sentences about the author's internal working process were removed; the SHA-256 in the hash file refers to the original, unredacted file, which is kept by the authors.*
 
 # Addendum A1: exploratory analyses after the main analysis (written 2026-12-16 00:50:28 +0700, before running them)
 

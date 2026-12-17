@@ -6,7 +6,7 @@ Archived release v1.0.0: https://doi.org/10.5281/zenodo.25295624
 
 Code, analysis plans, derived data and result files for the article
 
-> Cao Vu Bui, Thien-Nhat-Quang Le. *Calibrating plot alerts against neighbouring plots: budget-capped near-real-time
+> Cao Vu Bui. *Calibrating plot alerts against neighbouring plots: budget-capped near-real-time
 > Sentinel-2 monitoring of tree crops.* Submitted to PeerJ Computer Science.
 
 The proposed monitor (K4) calibrates each plot against the other plots of its site on the same dates and raises at most
@@ -35,9 +35,9 @@ The proposed monitor (K4) calibrates each plot against the other plots of its si
 
 The plans in `plans/` were frozen before the corresponding data were analysed: the pilot plan (15 December 2026,
 23:22:34 UTC+7), the main plan (23:38:20), the addenda A1-A4 and the vineyard plan (16 December 2026, 06:50:58). The
-copies in `plans/` are for readers: sentences about the authors' internal working process were removed from a few of
+copies in `plans/` are for readers: sentences about the author's internal working process were removed from a few of
 them (marked at the top of each such file), so their hashes differ from the `.sha256` files, which refer to the
-originals kept by the authors. The deviation log lists every change after freezing (D1-D8).
+originals kept by the author. The deviation log lists every change after freezing (D1-D8).
 
 ## Reproducing the results
 
@@ -62,7 +62,7 @@ cd paper && python make_numbers.py && python make_fig_results.py && python make_
 The per-plot series in `results/` allow the analyses to be rerun without reading any image. `pt_prepare.py` and
 `vine_prepare.py` expect a STAC listing of Sentinel-2 L2A items for mainland Portugal (2021-2024, cloud cover below
 70%) in `data_pt/items_2021_2024.json`; it is not included because of its size and can be rebuilt with
-`pystac-client` from the Planetary Computer. In this archive the absolute paths of the authors' machine were replaced
+`pystac-client` from the Planetary Computer. In this archive the absolute paths of the author's machine were replaced
 by the environment variables above in `build_series.py`, `pt_prepare.py`, `vine_select.py`, `olive_select.py`,
 `make_fig_map.py` and `make_fig_examples.py`; the analysis modules whose hashes are recorded in the plans
 (`monitors.py`, `main.py`, `rules_extra.py`, `main_vine.py`) are unchanged.

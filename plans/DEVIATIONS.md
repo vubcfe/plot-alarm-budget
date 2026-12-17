@@ -1,4 +1,4 @@
-*Copy for reviewers. One or more sentences about the authors' internal working process were removed; the SHA-256 in the hash file refers to the original, unredacted file, which is kept by the authors.*
+*Copy for reviewers. One or more sentences about the author's internal working process were removed; the SHA-256 in the hash file refers to the original, unredacted file, which is kept by the authors.*
 
 # DEVIATIONS from ideation/PREREG_PILOT.md (frozen 2026-12-15 23:22:34 +0700, sha256 233c1f8e…8a17)
 
